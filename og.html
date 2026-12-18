@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview card (1200x630), rendered into og.png</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 664px 1fr; }
+  .cartao-texto { padding: 46px 0 40px 62px; display: flex; flex-direction: column; justify-content: center; gap: 13px; position: relative; z-index: 2; }
+  .cartao-texto .evento { justify-content: flex-start; margin: 0; gap: 0.4em 14px; }
+  .cartao-texto .sobretitulo { font-size: 17px; }
+  .cartao-texto .mencao { font-size: 16px; }
+  .cartao-texto h1 { font-size: 41px; text-align: left; margin: 0; max-width: none; line-height: 1.1; }
+  .cartao-texto .lema { margin: 4px 0 0; text-align: left; font-size: 23px; color: var(--nanquim); max-width: 580px; }
+  .cartao-texto .lema::before, .cartao-texto .lema::after { display: none; }
+  .cartao-texto .lema em { color: var(--brasa-escura); }
+  .cartao-autores { margin: 8px 0 0; font-size: 19px; color: var(--sepia); }
+  .cartao-marca { display: flex; align-items: center; gap: 10px; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; font-size: 20px; }
+  .moldura { position: absolute; inset: 14px; border: 1px solid var(--regua); outline: 1px solid var(--regua); outline-offset: -6px; pointer-events: none; z-index: 3; }
+  .palco-og { position: relative; }
+  #quadro { position: absolute; left: 0; top: 76px; width: 500px; height: 480px; }
+  #quadro text { font-family: var(--serif); }
+</style>
+</head>
+<body>
+<div class="moldura"></div>
+<div class="cartao-texto">
+  <div class="evento">
+    <p class="sobretitulo">SBSeg 2026 &middot; Tools Track</p>
+    <p class="mencao"><span class="mencao-ic" data-ic="award"></span>Honorable Mention</p>
+  </div>
+  <h1>AdminForge: Declarative <span class="nb">Privileged-Identity</span> Management for Linux Server&nbsp;Fleets</h1>
+  <p class="lema">Declare the access, apply it over SSH,<br><em>and install nothing on the hosts.</em></p>
+  <p class="cartao-autores">Rui de Quadros Ribeiro, Cristhian Kapelinski, Diego Kreutz</p>
+  <p class="cartao-marca"><img src="assets/logos/marca.png" alt="" width="34" height="34"> AdminForge</p>
+</div>
+<div class="palco-og">
+  <svg id="quadro" viewBox="0 0 500 480" role="presentation"></svg>
+</div>
+<script src="js/icones.js"></script>
+<script type="module">
+  document.querySelectorAll('[data-ic]').forEach((e) => { e.style.display = 'inline-flex'; e.innerHTML = window.ICONE(e.dataset.ic, 17); });
+  // the opening figure, frozen after the apply: a monitor, three cables and six hosts with the ember key installed
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, pai) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (pai) pai.appendChild(e); return e; };
+  const txt = (pai, attrs, s) => { const t = el('text', attrs, pai); t.textContent = s; return t; };
+  const svg = document.getElementById('quadro');
+  const defs = el('defs', {}, svg);
+  const sol = el('symbol', { id: 'k', viewBox: '0 0 44 14' }, defs);
+  el('path', { d: 'M7 1 A6 6 0 1 1 6.99 1 Z M7 4.8 A2.2 2.2 0 1 0 7.01 4.8 Z', 'fill-rule': 'evenodd', fill: 'currentColor' }, sol);
+  el('rect', { x: 11, y: 5.4, width: 30, height: 3.2, rx: 1.2, fill: 'currentColor' }, sol);
+  el('rect', { x: 30, y: 8, width: 3.2, height: 4.6, rx: 0.8, fill: 'currentColor' }, sol);
+  el('rect', { x: 36, y: 8, width: 3.2, height: 3.6, rx: 0.8, fill: 'currentColor' }, sol);
+  const pad = el('pattern', { id: 'g', width: 20, height: 20, patternUnits: 'userSpaceOnUse' }, defs);
+  el('circle', { cx: 2, cy: 2, r: 1, fill: 'rgba(29, 37, 48, 0.15)' }, pad);
+  el('rect', { width: 500, height: 480, fill: 'url(#g)' }, svg);
+  const usar = (pai, x, y, cor, w, h) => { const u = el('use', { href: '#k', x, y, width: w, height: h }, pai); u.style.color = cor; return u; };
+
+  const hx = [238, 358], hy = [100, 230, 360], hw = 110, hh = 74, O = [154, 230];
+  // cables
+  hy.forEach((y) => {
+    const d = `M${O[0]} ${O[1]} C${O[0] + 36} ${O[1]} ${200 - 36} ${y} 200 ${y} H${hx[1] + hw + 14}`;
+    el('path', { d, fill: 'none', stroke: 'rgba(29, 37, 48, 0.2)', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+    el('path', { d, fill: 'none', stroke: 'var(--brasa)', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, svg);
+  });
+  // hosts
+  hy.forEach((y, r) => hx.forEach((x, c) => {
+    const g = el('g', { transform: `translate(${x} ${y - hh / 2})` }, svg);
+    el('rect', { x: 2, y: 4, width: hw, height: hh, rx: 11, fill: 'rgba(29, 37, 48, 0.16)' }, g);
+    el('rect', { width: hw, height: hh, rx: 11, fill: '#2c3744', stroke: '#46535f', 'stroke-width': 1.4 }, g);
+    el('circle', { cx: 16, cy: 16, r: 4.4, fill: '#46b77b' }, g);
+    const t = txt(g, { x: 28, y: 20.5, fill: '#a9b8c7', 'font-size': 12.5 }, 'sshd'); t.style.fontFamily = 'var(--mono)';
+    usar(g, 14, 32, '#93a5b7', 54, 17);
+    usar(g, 14, 53, '#f2761f', 54, 17);
+  }));
+  // monitor
+  const m = el('g', { transform: 'translate(4 160)' }, svg);
+  el('rect', { x: 3, y: 5, width: 150, height: 140, rx: 14, fill: 'rgba(29, 37, 48, 0.18)' }, m);
+  el('rect', { width: 150, height: 140, rx: 14, fill: '#18202a', stroke: '#3b4755', 'stroke-width': 2 }, m);
+  el('rect', { x: 8, y: 8, width: 134, height: 124, rx: 8, fill: '#10161d' }, m);
+  const lines = [['$ af preview', '#dbe3ea'], ['$ af apply', '#dbe3ea'], ['web-01  ok', '#7fd8a6'], ['web-02  ok', '#7fd8a6'], ['db-03   ok', '#7fd8a6']];
+  lines.forEach((l, k) => { const t = txt(m, { x: 18, y: 34 + k * 20, fill: l[1], 'font-size': 13 }, l[0]); t.style.fontFamily = 'var(--mono)'; });
+  // history chain
+  const c = el('g', { transform: 'translate(4 332)' }, svg);
+  for (let k = 0; k < 5; k++) {
+    if (k > 0) el('rect', { x: k * 30 - 6, y: 11, width: 8, height: 4, rx: 1.5, fill: 'var(--sepia-clara)' }, c);
+    el('rect', { x: k * 30, y: 0, width: 24, height: 26, rx: 6, fill: 'rgba(31, 122, 77, 0.12)', stroke: 'var(--verde)', 'stroke-width': 1.6 }, c);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AdminForge">
+  <rect width="512" height="512" fill="#1d2530"/>
+  <!-- anvil, simplified for 16 and 32 px -->
+  <path fill="#6a7888" d="M44 380 C92 378 126 362 170 362 H456 V408 H388 C388 432 404 446 432 454 V486 H140 V454 C184 446 214 432 214 408 H170 C112 408 76 396 44 380 Z"/>
+  <!-- key -->
+  <g transform="rotate(-28 276 364)">
+    <path fill="#f0701a" fill-rule="evenodd" d="M276 20 a100 100 0 1 1 -0.01 0 Z M276 96 a36 36 0 1 0 0.01 0 Z"/>
+    <rect x="248" y="196" width="56" height="168" rx="8" fill="#f0701a"/>
+    <rect x="304" y="262" width="62" height="34" rx="7" fill="#f0701a"/>
+    <rect x="304" y="316" width="42" height="30" rx="7" fill="#f0701a"/>
+  </g>
+</svg>

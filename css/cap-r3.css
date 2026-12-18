@@ -1,0 +1,67 @@
+/* Result 3: two scenes (Ansible dialing every host, AdminForge answering locally), a log-time lollipop chart, and the size of the same state. */
+.cc-r3 .cc-vista { padding: clamp(16px, 2.2vw, 32px) clamp(16px, 2.6vw, 40px) clamp(18px, 2.4vw, 32px); }
+
+.r3-cenas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(14px, 2vw, 30px); }
+.r3-c-af { padding-left: clamp(14px, 2vw, 30px); border-left: 1px dashed var(--regua); }
+.r3-tit { margin: 0; font-weight: 650; font-size: clamp(1.05rem, 0.45vw + 0.95rem, 1.4rem); line-height: 1.15; }
+.r3-sub { margin: 0.1em 0 0.4em; font-size: 0.84rem; font-style: italic; color: var(--sepia); line-height: 1.25; min-height: 2.5em; }
+.r3-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.r3-mono { font-family: var(--mono); font-size: 9.5px; }
+.r3-host { fill: transparent; stroke: rgba(var(--tinta-rgb), 0.38); stroke-width: 1.4; transition: fill 0.25s, stroke 0.25s; }
+.r3-host.r3-feito { fill: var(--nanquim); stroke: var(--nanquim); }
+.r3-fio { stroke: var(--brasa); stroke-width: 1.1; opacity: 0.16; }
+.r3-pacote { fill: var(--brasa); stroke: #fff; stroke-width: 1.2; }
+.r3-anel { fill: none; stroke: var(--verde); stroke-width: 2.4; }
+.r3-rel { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 2px; }
+.r3-esquema { margin-right: auto; }
+.r3-t { font-weight: 600; font-size: clamp(1.7rem, 1.4vw + 1.1rem, 2.6rem); line-height: 1; white-space: nowrap; min-width: 4em; text-align: right; }
+.r3-c-ans .r3-t { color: var(--nanquim); }
+.r3-c-af .r3-t { color: var(--verde-escuro); }
+
+.r3-regua { margin-top: clamp(14px, 1.8vw, 24px); padding-top: clamp(10px, 1.4vw, 18px); border-top: 1px dashed var(--regua); }
+.r3-regua .r3-tit, .r3-escrita .r3-tit { font-weight: 400; font-variant: small-caps; letter-spacing: 0.1em; font-size: 0.95rem; color: var(--sepia); margin-bottom: 0.5em; }
+.r3-g-tit { margin: 0.5em 0 0.1em; font-weight: 650; font-size: 0.92rem; font-style: italic; color: var(--sepia); }
+.r3-lol { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); column-gap: clamp(10px, 1.4vw, 18px); align-items: center; min-height: 30px; border-radius: 2px; }
+.r3-lol[data-k]:hover, .r3-lol[data-k]:focus-visible { background: rgba(var(--tinta-rgb), 0.04); }
+.r3-lol-nome { font-size: clamp(0.92rem, 0.3vw + 0.84rem, 1.12rem); line-height: 1.12; }
+.r3-lol-trilho, .r3-eixo {
+  position: relative; margin-right: 4.8rem; height: 100%; min-height: 30px;
+  background-image: linear-gradient(rgba(var(--tinta-rgb), 0.12), rgba(var(--tinta-rgb), 0.12)), linear-gradient(rgba(var(--tinta-rgb), 0.12), rgba(var(--tinta-rgb), 0.12)), linear-gradient(rgba(var(--tinta-rgb), 0.12), rgba(var(--tinta-rgb), 0.12)), linear-gradient(rgba(var(--tinta-rgb), 0.12), rgba(var(--tinta-rgb), 0.12));
+  background-size: 1px 100%; background-repeat: no-repeat; background-position: 0 0, 33.333% 0, 66.667% 0, 100% 0;
+}
+.r3-haste { position: absolute; left: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; }
+.r3-ponto { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid var(--carta); }
+.r3-lol-v { position: absolute; top: 50%; transform: translateY(-50%); font-weight: 650; font-size: 1.05rem; white-space: nowrap; text-shadow: 0 0 3px #eeede9, 0 0 3px #eeede9, 0 0 5px #eeede9; }
+.r3-lol-ans .r3-haste, .r3-lol-ans .r3-ponto { background: var(--nanquim); }
+.r3-lol-af .r3-haste, .r3-lol-af .r3-ponto { background: var(--brasa); }
+.r3-lol-af .r3-lol-v { color: var(--brasa-escura); }
+.r3-g2 .r3-lol-trilho::after { content: ""; position: absolute; left: var(--lim); top: 0; bottom: 0; border-left: 1.5px dashed rgba(var(--tinta-rgb), 0.7); opacity: var(--lim-o, 1); }
+.r3-eixo-f { min-height: 1.6rem; }
+.r3-eixo { min-height: 1.4rem; background: none; }
+.r3-eixo span { position: absolute; top: 4px; transform: translateX(-50%); font-size: 0.78rem; line-height: 1; color: var(--sepia); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+
+.r3-escrita { margin-top: clamp(14px, 1.8vw, 24px); padding-top: clamp(10px, 1.4vw, 18px); border-top: 1px dashed var(--regua); }
+.r3-esc-corpo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px clamp(24px, 4vw, 60px); }
+.r3-esc { display: flex; align-items: flex-end; gap: 14px; }
+.r3-pags { display: flex; gap: 6px; align-items: flex-end; }
+.r3-pag { display: flex; flex-direction: column; gap: 1.6px; width: clamp(34px, 3.6vw, 52px); padding: 5px 4px 5px; border: 1.2px solid rgba(var(--tinta-rgb), 0.6); border-radius: 3px; background: var(--carta); }
+.r3-pag i { display: block; height: 2px; border-radius: 1px; background: rgba(var(--tinta-rgb), 0.6); }
+.r3-pag-f { width: clamp(56px, 6vw, 84px); background: #10161d; border-color: #10161d; }
+.r3-pag-f i { background: #f2761f; }
+.r3-esc-t { display: grid; gap: 0.1em; line-height: 1.15; }
+.r3-esc-t b:first-child { font-weight: 650; font-size: 1.05rem; }
+.r3-esc-t span { font-size: 0.95rem; }
+.r3-esc-t span b { font-size: 1.8rem; font-weight: 600; line-height: 1; margin-right: 0.15em; }
+.r3-esc-a .r3-esc-t span b { color: var(--nanquim); }
+.r3-esc-f .r3-esc-t span b { color: var(--brasa-escura); }
+.r3-esc-t em { font-size: 0.82rem; color: var(--sepia); }
+
+/* narrow figure: scenes stack, bar names sit over their bars */
+.cc-b-estreito .r3-cenas { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+.cc-b-estreito .r3-c-af { padding-left: 0; border-left: 0; padding-top: 12px; border-top: 1px dashed var(--regua); }
+.cc-b-estreito .r3-sub { min-height: 0; }
+.cc-b-estreito .r3-lol { grid-template-columns: minmax(0, 1fr); row-gap: 1px; padding: 3px 0; }
+.cc-b-estreito .r3-lol-trilho, .cc-b-estreito .r3-eixo { margin-right: 4.6rem; }
+.cc-b-estreito .r3-eixo-f .r3-lol-nome { display: none; }
+.cc-b-estreito .r3-lol-nome { font-size: 0.9rem; }
+.cc-b-estreito .r3-esc-corpo { gap: 16px; }

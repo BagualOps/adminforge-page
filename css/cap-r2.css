@@ -1,0 +1,62 @@
+/* Result 2: two lanes of 50 cells on one clock, three operation buttons, and the totals by fleet size as two lines. */
+.cc-r2 .cc-vista { padding: clamp(16px, 2.2vw, 32px) clamp(16px, 2.6vw, 40px) clamp(18px, 2.4vw, 34px); }
+
+.r2-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: clamp(10px, 1.4vw, 18px); }
+.r2-titulo { font-variant: small-caps; letter-spacing: 0.1em; color: var(--sepia); font-size: 0.95rem; }
+.r2-ops { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--regua); border-radius: 999px; background: rgba(255, 255, 253, 0.4); }
+.r2-op { font-family: var(--serif); font-size: 0.92rem; line-height: 1; padding: 0.5em 1em; border: 0; border-radius: 999px; background: transparent; color: var(--sepia); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.r2-op:hover { color: var(--nanquim); }
+.r2-op[aria-pressed="true"] { background: var(--nanquim); color: var(--papel); }
+
+.r2-corrida { display: grid; row-gap: clamp(10px, 1.3vw, 16px); padding: 4px 0 6px; }
+.r2-relogio { display: flex; align-items: baseline; justify-content: flex-end; gap: 0.7em; font-style: italic; color: var(--sepia); font-size: 0.9rem; }
+.r2-rel { font-style: normal; font-weight: 600; font-size: clamp(1.4rem, 0.9vw + 1rem, 2rem); color: var(--nanquim); min-width: 5.4em; text-align: right; }
+.r2-lane { display: grid; grid-template-columns: minmax(7.4rem, 13rem) minmax(0, 1fr) minmax(4.6rem, 6rem); column-gap: clamp(10px, 1.4vw, 18px); align-items: center; }
+.r2-nome { display: grid; gap: 0.05em; line-height: 1.12; }
+.r2-nome b { font-weight: 650; font-size: clamp(1.02rem, 0.4vw + 0.92rem, 1.3rem); }
+.r2-sub { font-size: 0.82rem; font-style: italic; color: var(--sepia); line-height: 1.2; }
+.r2-par .r2-nome b { color: var(--brasa-escura); }
+.r2-celulas { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 3px; }
+.r2-cel { display: block; aspect-ratio: 1; border: 1px solid rgba(var(--tinta-rgb), 0.34); border-radius: 2px; background: transparent; transition: background 0.18s, border-color 0.18s; }
+.r2-cel[data-e="1"] { background: rgba(var(--brasa-rgb), 0.4); border-color: var(--brasa); animation: r2-pulso 0.7s ease-in-out infinite alternate; }
+.r2-cel[data-e="2"] { background: var(--nanquim); border-color: var(--nanquim); }
+.r2-par .r2-cel[data-e="2"] { background: var(--brasa); border-color: var(--brasa); }
+@keyframes r2-pulso { from { opacity: 0.55; } to { opacity: 1; } }
+.r2-tempo { text-align: right; }
+.r2-tempo b { font-weight: 600; font-size: clamp(1.15rem, 0.6vw + 0.95rem, 1.6rem); white-space: nowrap; color: var(--sepia); transition: color 0.3s; }
+.r2-lane.fim .r2-tempo b { color: var(--nanquim); }
+.r2-par.fim .r2-tempo b { color: var(--brasa-escura); }
+
+.r2-grafico { margin-top: clamp(14px, 1.8vw, 24px); padding-top: clamp(10px, 1.4vw, 18px); border-top: 1px dashed var(--regua); }
+.r2-graf-tit { margin: 0 0 0.3em; font-weight: 400; font-variant: small-caps; letter-spacing: 0.1em; font-size: 0.95rem; color: var(--sepia); }
+.r2-graf { display: block; width: 100%; height: auto; overflow: visible; }
+.r2-graf text { font-family: var(--serif); }
+.r2-grade { stroke: rgba(var(--tinta-rgb), 0.14); stroke-width: 1; }
+.r2-tique { stroke: rgba(var(--tinta-rgb), 0.5); stroke-width: 1.2; }
+.r2-eixo { font-size: 11px; fill: var(--sepia); font-variant-numeric: lining-nums tabular-nums; }
+.r2-eixo-tit { font-style: italic; }
+.r2-graf > *:not(.r2-laje) { pointer-events: none; }
+.r2-laje { fill: transparent; pointer-events: all; }
+.r2-laje:hover { fill: rgba(var(--tinta-rgb), 0.05); }
+.r2-linha { stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.r2-l-seq { stroke: var(--nanquim); }
+.r2-l-par { stroke: var(--brasa); }
+.r2-ponto { stroke-width: 2.2; fill: var(--carta); }
+.r2-p-seq { stroke: var(--nanquim); }
+.r2-p-par { stroke: var(--brasa); }
+.r2-rot { font-size: 12px; fill: var(--sepia); }
+.r2-rot-seq { fill: var(--nanquim); font-weight: 650; font-size: 13px; }
+.r2-rot-par { fill: var(--brasa-escura); font-weight: 650; font-size: 13px; }
+.r2-ann { font-size: 11.5px; font-style: italic; fill: var(--sepia); }
+.r2-seta { stroke: var(--sepia-clara); stroke-width: 1.4; fill: none; stroke-dasharray: 3 3; }
+.r2-vel-n { font-size: 17px; font-weight: 650; fill: var(--brasa-escura); }
+.r2-vel-t { font-size: 11px; font-style: italic; fill: var(--sepia); }
+.r2-esquema { margin-right: auto; align-self: center; font-style: normal; }
+
+/* narrow figure: each lane stacks its name over the cells */
+.cc-b-estreito .r2-lane { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+.cc-b-estreito .r2-nome { grid-column: 1; grid-row: 1; }
+.cc-b-estreito .r2-tempo { grid-column: 2; grid-row: 1; }
+.cc-b-estreito .r2-celulas { grid-column: 1 / -1; grid-row: 2; gap: 2px; }
+.cc-b-estreito .r2-sub { font-size: 0.74rem; }
+.cc-b-estreito .r2-cab { flex-direction: column; align-items: flex-start; }
