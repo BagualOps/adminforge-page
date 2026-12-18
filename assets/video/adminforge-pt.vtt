@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.598 --> 00:00:03.819
+AdminForge: gerenciamento declarativo de identidades
+
+00:00:03.819 --> 00:00:06.617
+privilegiadas em frotas de servidores Linux.
+
+00:00:08.094 --> 00:00:12.022
+Credenciais roubadas estão em 36% das violações.
+
+00:00:12.599 --> 00:00:18.125
+Em servidores Linux, são contas, chaves de acesso e permissões, ainda geridas à mão.
+
+00:00:19.372 --> 00:00:22.663
+Ferramentas centralizadas exigem um serviço na rede.
+
+00:00:23.240 --> 00:00:28.166
+O Ansible, que automatiza os servidores, não registra quem concedeu cada acesso.
+
+00:00:29.402 --> 00:00:32.876
+No AdminForge, o operador declara quem pode acessar o quê,
+
+00:00:32.876 --> 00:00:37.525
+vê as mudanças e as aplica por SSH, sem instalar nada nos servidores.
+
+00:00:38.760 --> 00:00:42.375
+Desativar uma usuária tira a chave dela de todos os servidores.
+
+00:00:42.953 --> 00:00:45.186
+A auditoria aponta o que mudou por fora,
+
+00:00:45.224 --> 00:00:47.734
+e o histórico confere que nada foi alterado.
+
+00:00:48.958 --> 00:00:53.054
+Cinco administradores profissionais fizeram as nove tarefas sem treinamento,
+
+00:00:53.117 --> 00:00:54.990
+e todos concluíram todas.
+
+00:00:55.567 --> 00:01:00.420
+Utilidade, facilidade e intenção de uso tiveram nota 6 numa escala de 7,
+
+00:01:00.459 --> 00:01:02.295
+na mediana dos participantes.
+
+00:01:03.524 --> 00:01:09.988
+A primeira aplicação a 50 servidores, um de cada vez, leva 703,6 segundos.
+
+00:01:10.565 --> 00:01:15.611
+Em paralelo, 38,7, ou 18,2 vezes mais rápido.
+
+00:01:16.842 --> 00:01:23.510
+Sem mudanças, o Ansible ainda se conecta aos 50 servidores, 57,4 segundos.
+
+00:01:24.088 --> 00:01:29.121
+O AdminForge guarda o registro do que aplicou e responde em menos de 0,3 segundo,
+
+00:01:29.148 --> 00:01:30.997
+sem contatar nenhum servidor.
+
+00:01:32.224 --> 00:01:35.984
+Uma só estação governa as identidades privilegiadas da frota,
+
+00:01:36.034 --> 00:01:39.998
+com registro de cada acesso e nada novo para defender nos servidores.

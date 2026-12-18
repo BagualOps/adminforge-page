@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.396
+AdminForge: Declarative Privileged-Identity Management for Linux Server Fleets.
+
+00:00:06.392 --> 00:00:10.024
+Stolen credentials are involved in 36% of breaches.
+
+00:00:10.129 --> 00:00:13.013
+On Linux servers, those credentials are accounts,
+
+00:00:13.021 --> 00:00:16.458
+access keys and permissions, still often managed by hand.
+
+00:00:17.214 --> 00:00:20.147
+Centralized tools require a service on the network.
+
+00:00:20.252 --> 00:00:24.767
+Ansible, which automates servers, does not record who granted each access.
+
+00:00:25.540 --> 00:00:30.381
+With AdminForge, the operator declares who can access what, previews the changes,
+
+00:00:30.381 --> 00:00:34.307
+and applies them over SSH, installing nothing on the servers.
+
+00:00:35.066 --> 00:00:38.208
+Disabling a user removes her key from every server.
+
+00:00:38.313 --> 00:00:40.813
+The audit flags what changed outside the tool,
+
+00:00:40.813 --> 00:00:43.207
+and the history checks that no entry was altered.
+
+00:00:43.968 --> 00:00:47.674
+Five professional administrators did the nine tasks without training,
+
+00:00:47.730 --> 00:00:49.525
+and all of them completed every one.
+
+00:00:49.629 --> 00:00:54.266
+Usefulness, ease of use and intention to use scored 6 on a scale of 7,
+
+00:00:54.286 --> 00:00:56.264
+at the median across participants.
+
+00:00:57.022 --> 00:01:02.897
+Applying to 50 servers for the first time, one at a time, takes 703.6 seconds.
+
+00:01:03.001 --> 00:01:07.774
+In parallel, 38.7, which is 18.2 times faster.
+
+00:01:08.540 --> 00:01:14.047
+With nothing changed, Ansible still connects to all 50 servers, 57.4 seconds.
+
+00:01:14.152 --> 00:01:16.676
+AdminForge keeps a record of what it applied and
+
+00:01:16.676 --> 00:01:20.762
+answers in under 0.3 seconds, contacting no server.
+
+00:01:21.522 --> 00:01:24.684
+One workstation governs the fleet's privileged identities,
+
+00:01:24.684 --> 00:01:28.549
+with a record of every grant and nothing new to defend on the servers.

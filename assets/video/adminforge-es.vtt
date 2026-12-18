@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.598 --> 00:00:03.543
+AdminForge: gestión declarativa de identidades
+
+00:00:03.543 --> 00:00:06.365
+privilegiadas en flotas de servidores Linux.
+
+00:00:07.854 --> 00:00:12.107
+Las credenciales robadas están en el 36% de las brechas.
+
+00:00:12.684 --> 00:00:15.196
+En servidores Linux, son cuentas,
+
+00:00:15.196 --> 00:00:18.716
+claves de acceso y permisos, todavía gestionados a mano.
+
+00:00:19.948 --> 00:00:23.274
+Las herramientas centralizadas exigen un servicio en la red.
+
+00:00:23.852 --> 00:00:28.814
+Ansible, que automatiza los servidores, no registra quién concedió cada acceso.
+
+00:00:30.050 --> 00:00:33.497
+Con AdminForge, el operador declara quién accede a qué,
+
+00:00:33.524 --> 00:00:38.317
+ve los cambios y los aplica por SSH, sin instalar nada en los servidores.
+
+00:00:39.552 --> 00:00:43.263
+Desactivar a una usuaria quita su clave de todos los servidores.
+
+00:00:43.841 --> 00:00:46.339
+La auditoría señala lo que cambió por fuera,
+
+00:00:46.353 --> 00:00:49.488
+y el historial comprueba que ninguna entrada fue alterada.
+
+00:00:50.734 --> 00:00:53.474
+Cinco administradores profesionales hicieron las nueve
+
+00:00:53.474 --> 00:00:56.621
+tareas sin capacitación, y todos las completaron.
+
+00:00:57.198 --> 00:01:01.908
+Utilidad, facilidad e intención de uso obtuvieron 6 en una escala de 7,
+
+00:01:01.910 --> 00:01:04.048
+en la mediana de los participantes.
+
+00:01:05.276 --> 00:01:11.632
+La primera aplicación a 50 servidores, de uno en uno, tarda 703,6 segundos.
+
+00:01:12.209 --> 00:01:18.145
+En paralelo, 38,7, es decir, 18,2 veces más rápido.
+
+00:01:19.386 --> 00:01:25.706
+Sin cambios, Ansible igual se conecta a los 50 servidores, 57,4 segundos.
+
+00:01:26.283 --> 00:01:31.319
+AdminForge guarda el registro de lo que aplicó y responde en menos de 0,3 segundos,
+
+00:01:31.319 --> 00:01:33.396
+sin contactar a ningún servidor.
+
+00:01:34.624 --> 00:01:38.903
+Una sola estación de trabajo gobierna las identidades privilegiadas de la flota,
+
+00:01:38.903 --> 00:01:42.831
+con registro de cada acceso y nada nuevo que defender en los servidores.
